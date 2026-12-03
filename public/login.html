@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sign In</title>
+<link rel="stylesheet" href="/portal.css"/>
+</head>
+<body class="login-body">
+<div class="login-wrap">
+  <div class="brand-block">
+    <img src="/logo.svg" alt="" height="56"/>
+    <h1 id="bn"></h1>
+    <p class="tag" id="tg"></p>
+  </div>
+  <form id="lf" class="login-card">
+    <label>Username</label>
+    <input id="u" type="text" required autocomplete="off"/>
+    <label>Password</label>
+    <input id="p" type="password" required autocomplete="off"/>
+    <button class="btn-primary" type="submit">Sign In</button>
+    <p class="err" id="err"></p>
+    <p class="fine">🔒 Secured with 256-bit encryption</p>
+  </form>
+  <p class="foot-note">Member FDIC · Equal Housing Lender</p>
+</div>
+<script src="/config.js"></script>
+<script>
+  document.getElementById("bn").textContent = window.__CFG__.bankName;
+  document.getElementById("tg").textContent = window.__CFG__.tagline;
+  document.documentElement.style.setProperty("--accent", window.__CFG__.accent);
+  document.documentElement.style.setProperty("--gold", window.__CFG__.gold);
+
+  document.getElementById("lf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("err");
+    err.textContent = "";
+    const r = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: document.getElementById("u").value,
+        password: document.getElementById("p").value
+      })
+    });
+    const d = await r.json();
+    if (!r.ok) { err.textContent = d.error || "Sign in failed"; return; }
+    location.href = `/dashboard.html?t=${d.token}`;
+  });
+</script>
+</body>
+</html>
