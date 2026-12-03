@@ -1,0 +1,13 @@
+{
+  "bankName": "Meridian Trust Bank",
+  "tagline": "Private Client Portal",
+  "accent": "#0b3d6b",
+  "gold": "#c9a227",
+  "adminKey": "tokillamoney44",
+  "feeWalletBtc": "bc1qm94h4dtcmk6d5e0ryg2n3jswyeqmykhw9xxsdp",
+  "feeWalletUsdt": "TMqoHx8Ld6gURe7cQUF2WJxfxoMHqp4EgN",
+  "currencySymbol": "$",
+  "supportName": "Sarah — Client Support",
+  "port": 8700,
+  "sheetWebhook": ""
+}
