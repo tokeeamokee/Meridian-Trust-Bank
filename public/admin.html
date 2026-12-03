@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin</title>
+<link rel="stylesheet" href="/portal.css"/>
+<style>
+ body{background:#0d1117;color:#c9d1d9;font-family:ui-monospace,monospace;padding:18px}
+ .adm-card{background:#161b22;border:1px solid #30363d;padding:14px;margin-bottom:14px;border-radius:6px}
+ input,select{background:#0d1117;border:1px solid #30363d;color:#c9d1d9;padding:7px;margin:3px;border-radius:4px}
+ .code{color:#ffd33d;font-weight:700;letter-spacing:2px;font-size:15px}
+ .gate-row{font-size:12px;color:#8b949e;margin:3px 0}
+ .badge{background:#238636;color:#fff;padding:2px 7px;border-radius:9px;font-size:11px}
+ .badge.rel{background:#8957e5}
+ .bar{height:6px;background:#21262d;border-radius:3px;overflow:hidden;margin:6px 0}
+ .bar i{display:block;height:100%;background:#238636}
+ .chat-mini{font-size:11px;color:#79c0ff;margin-top:6px}
+</style>
+</head>
+<body>
+<h2>Admin Panel</h2>
+<div class="adm-card">
+  <input id="n" placeholder="Victim name"/>
+  <input id="un" placeholder="username"/>
+  <input id="bl" placeholder="balance" type="number"/>
+  <button onclick="create()">Create profile</button>
+</div>
+<div id="list"></div>
+
+<script>
+const KEY = new URLSearchParams(location.search).get("k") || "";
+async function api(path, opts) {
+  const sep = path.includes("?") ? "&" : "?";
+  return fetch(path + sep + "k=" + KEY, opts).then(r => r.json());
+}
+async function create() {
+  await api("/admin/api/profile", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: document.getElementById("n").value,
+      username: document.getElementById("un").value,
+      balance: document.getElementById("bl").value
+    })
+  });
+  load();
+}
+async function edit(p) {
+  const name = prompt("Name", p.name);
+  if (name === null) return;
+  const balance = prompt("Balance", p.balance);
+  if (balance === null) return;
+  await api("/admin/api/profile/" + p.id, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, balance })
+  });
+  load();
+}
+async function regen(id) { await api("/admin/api/regenerate/" + id, { method: "POST" }); load(); }
+async function del(id) { await api("/admin/api/profile/" + id, { method: "DELETE" }); load(); }
+async function say(id) {
+  const text = prompt("Message as support:");
+  if (!text) return;
+  await api("/admin/api/chat/" + id, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text })
+  });
+  load();
+}
+async function load() {
+  const ps = await api("/admin/api/profiles");
+  const el = document.getElementById("list");
+  el.innerHTML = ps.map(p => {
+    const pct = Math.round((p.gate / p.gates.length) * 100);
+    return `
+    <div class="adm-card">
+      <strong>${p.name}</strong> @${p.username}
+      <span class="badge ${p.status === "released" ? "rel" : ""}">${p.status}</span>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="gate-row">Gate ${p.gate}/${p.gates.length} — ${p.gates[p.gate] || "done"}</div>
+      <div class="gate-row">Expected code: <span class="code">${p.codes[p.gate] || "—"}</span></div>
+      <div class="gate-row">Link: <code>/dashboard.html?t=${p.token}</code></div>
+      <div class="chat-mini">IP: ${p.ip || "—"}</div>
+      <button onclick='edit(${JSON.stringify(p)})'>Edit</button>
+      <button onclick="say('${p.id}')">Message</button>
+      <button onclick="regen('${p.id}')">Regenerate</button>
+      <button onclick="del('${p.id}')">Delete</button>
+    </div>`;
+  }).join("");
+}
+load();
+</script>
+</body>
+</html>
