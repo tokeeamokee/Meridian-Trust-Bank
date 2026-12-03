@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Account Overview</title>
+<link rel="stylesheet" href="/portal.css"/>
+</head>
+<body>
+<header class="app-hdr">
+  <div class="hdr-left">
+    <img src="/logo.svg" alt="" height="30"/>
+    <span id="bankName"></span>
+  </div>
+  <span class="hdr-user" id="userName"></span>
+</header>
+
+<main class="app-main">
+  <div class="notice" id="notice"></div>
+
+  <div class="bal-card">
+    <p class="bal-label">Total Balance</p>
+    <p class="bal-amt" id="balance"></p>
+    <div class="bal-split">
+      <div><span>Available</span><strong id="available"></strong></div>
+      <div><span>On Hold</span><strong id="hold"></strong></div>
+      <div><span>Pending</span><strong id="pending"></strong></div>
+    </div>
+    <p class="acct" id="acct"></p>
+  </div>
+
+  <div class="actions">
+    <button class="act" data-act="send">Send Money</button>
+    <button class="act" data-act="withdraw">Withdraw</button>
+    <button class="act" data-act="statement">Statement</button>
+  </div>
+
+  <section class="panel">
+    <h2>Cards</h2>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Crypto Holdings</h2>
+    <div id="crypto" class="crypto"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Beneficiaries</h2>
+    <div id="bene" class="bene"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Recent Transactions</h2>
+    <table class="tx" id="tx"></table>
+  </section>
+
+  <section class="panel">
+    <h2>Last Sign-In</h2>
+    <p class="dev" id="device"></p>
+  </section>
+</main>
+
+<button class="chat-fab" id="chatFab">💬</button>
+<div class="chat-box" id="chatBox">
+  <div class="chat-head"><span id="chatWho"></span><button id="chatClose">×</button></div>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="chat-input">
+    <input id="chatText" placeholder="Type a message…"/>
+    <button id="chatSend">➤</button>
+  </div>
+</div>
+
+<div class="modal-back" id="modal">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <p id="mBody"></p>
+    <div id="mFields"></div>
+    <p class="err" id="mErr"></p>
+    <button class="btn-primary" id="mSubmit">Submit</button>
+    <button class="btn-ghost" id="mClose">Cancel</button>
+  </div>
+</div>
+
+<script src="/config.js"></script>
+<script src="/portal.js"></script>
+</body>
+</html>
