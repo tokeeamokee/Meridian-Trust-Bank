@@ -1,0 +1,10 @@
+{
+  "name": "bank-portal",
+  "version": "2.0.0",
+  "description": "Fake bank portal with AML gate ladder and live support",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
